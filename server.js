@@ -33,4 +33,9 @@ app.use((error, req, res, next) => {
 })
 
 const puerto = process.env.PORT || 3000
-app.listen(puerto, () => console.log(`API en http://localhost:${puerto}`))
+// En las pruebas (NODE_ENV=test) la app se importa sin abrir el puerto
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(puerto, () => console.log(`API en http://localhost:${puerto}`))
+}
+
+export { app }
